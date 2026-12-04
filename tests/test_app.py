@@ -28,11 +28,12 @@ def test_cambiar_entrada_mantiene_resultados(app):
     assert any("Mejor alternativa comercial evaluada" in m.value for m in app.markdown)
 
 
-def test_paneles_sin_precio_avisan(app):
+def test_paneles_con_precio_muestran_alternativa(app):
     app.radio(key="sistema").set_value("Panel frigorífico completo").run()
     assert not app.exception
     assert app.session_state["materiales"] == ["Poliuretano (PU)", "Poliisocianurato (PIR)"]
-    assert any("No hay productos con precio" in w.value for w in app.warning)
+    assert any("Mejor alternativa comercial evaluada" in m.value for m in app.markdown)
+    assert not any("Sin alternativas con precio" in i.value for i in app.info)
 
 
 def test_restriccion_de_capacidad(app):
